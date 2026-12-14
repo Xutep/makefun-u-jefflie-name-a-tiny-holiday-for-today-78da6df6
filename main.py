@@ -12,7 +12,16 @@ HOLIDAY = (
 )
 
 
+def validate(line: str) -> None:
+    """Guard the one-line entry format before writing it out."""
+    assert line == line.strip(), "entry must not have surrounding whitespace"
+    assert "\n" not in line, "entry must be a single line"
+    assert 1 <= len(line) <= 200, f"entry length out of bounds: {len(line)}"
+    assert line.endswith("."), "entry must end with a period"
+
+
 def main() -> None:
+    validate(HOLIDAY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(HOLIDAY + "\n")
